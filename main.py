@@ -1,4 +1,4 @@
-"""Запусти этот файл в PyCharm после заполнения .env."""
+
 
 import sqlite3
 
@@ -23,7 +23,15 @@ def main():
     if ":" not in TELEGRAM_TOKEN:
         raise SystemExit("Заполни TELEGRAM_BOT_TOKEN в файле .env.")
     try:
-        app = Application.builder().token(TELEGRAM_TOKEN).build()
+        app = (
+            Application.builder()
+            .token(TELEGRAM_TOKEN)
+            .connect_timeout(30)
+            .read_timeout(30)
+            .get_updates_connect_timeout(30)
+            .get_updates_read_timeout(30)
+            .build()
+        )
         private = filters.ChatType.PRIVATE
         app.add_handler(CommandHandler(["start", "help"], start, filters=private))
         app.add_handler(CommandHandler("settings", settings, filters=private))
