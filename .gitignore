@@ -3,3 +3,5 @@ settings.db
 .idea/
 .venv/
 __pycache__/
+.env
+*.db-journal
